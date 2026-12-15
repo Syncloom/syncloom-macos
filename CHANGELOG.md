@@ -9,7 +9,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Signed with a Developer ID certificate and notarized by Apple; distributed as a `.dmg` (Apple silicon, macOS 14 or later).
 
 ### Fixed
-- The app and the Finder extension now report the real version instead of 1.0.
+- The app and the Finder extension now report the real version instead of 1.0 (also when the project is regenerated with XcodeGen).
 
 ## [0.1.2] - 2026-11-02
 
