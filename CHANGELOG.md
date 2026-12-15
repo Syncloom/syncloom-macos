@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/). Syncloom is a public preview until 1.0.
 
+## [0.2.0] - 2026-12-15
+
+### Added
+- Sharing uses the core's hybrid post-quantum (X25519 + ML-KEM-768) sealed box. Accounts publish their key automatically on the next sign-in.
+- Signed with a Developer ID certificate and notarized by Apple; distributed as a `.dmg` (Apple silicon, macOS 14 or later).
+
+### Fixed
+- The app and the Finder extension now report the real version instead of 1.0.
+
 ## [0.1.2] - 2026-11-02
 
 ### Added
