@@ -26,6 +26,12 @@
 	<string>14.0</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Sven Walther</string>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://syncloom.de/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>0Gqok8clqRPMRB8VFfqRtGVLijibTNTLO5/eKW3NRmY=</string>
 	<key>SyncloomKeychainGroup</key>
 	<string>$(AppIdentifierPrefix)world.syncloom.shared</string>
 </dict>

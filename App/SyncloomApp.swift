@@ -6,6 +6,7 @@ import SyncloomKit
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = AppModel()
+    let updater = Updater()
 
     func applicationDidFinishLaunching(_ n: Notification) {
         Task { await model.restore() }
@@ -31,10 +32,15 @@ struct SyncloomApp: App {
                 .frame(minWidth: 860, minHeight: 560)
         }
         .defaultSize(width: 1040, height: 680)
-        .commands { CommandGroup(replacing: .newItem) {} }
+        .commands {
+            CommandGroup(replacing: .newItem) {}
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") { delegate.updater.checkForUpdates() }.disabled(!delegate.updater.canCheck)
+            }
+        }
 
         MenuBarExtra {
-            MenuBarContent()
+            MenuBarContent(updater: delegate.updater)
         } label: {
             Image("MenuGlyph")
         }
@@ -43,6 +49,7 @@ struct SyncloomApp: App {
 }
 
 struct MenuBarContent: View {
+    @ObservedObject var updater: Updater
     @Environment(\.openWindow) private var openWindow
     var body: some View {
         Button("Open Syncloom") {
@@ -51,6 +58,7 @@ struct MenuBarContent: View {
             NSApp.windows.first(where: { $0.canBecomeMain })?.makeKeyAndOrderFront(nil)
         }
         Button("Show in Finder") { FileProviderRegistration.signalChanged(); NSWorkspace.shared.open(URL(string: "file:///")!) }
+        Button("Check for Updates…") { updater.checkForUpdates() }.disabled(!updater.canCheck)
         Divider()
         Button("Quit Syncloom") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
     }
