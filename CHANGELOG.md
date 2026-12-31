@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/). Syncloom is a public preview until 1.0.
 
+## [0.4.0] - 2026-12-31
+
+### Added
+- Finder shows the progress of uploads and downloads.
+- Sign in with a passkey, besides hardware security keys and authenticator apps.
+
+### Changed
+- Names are unique within a folder, the same in every client. A retried upload continues the unfinished file instead of adding a second one.
+
+### Fixed
+- Files and folders that never appeared in Finder show up now.
+- "Move to Trash" and "Put Back" in Finder reach the server.
+
+### Known issues
+- Packages inside a copied app or bundle (for example `.nib` folders) do not upload. Zip an app before copying it into Syncloom.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added
