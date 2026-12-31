@@ -60,6 +60,7 @@ struct MenuBarContent: View {
         Button("Show in Finder") { FileProviderRegistration.signalChanged(); NSWorkspace.shared.open(URL(string: "file:///")!) }
         Button("Check for Updates…") { updater.checkForUpdates() }.disabled(!updater.canCheck)
         Divider()
+        Text("Version \(installedVersion)")
         Button("Quit Syncloom") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
     }
 }
