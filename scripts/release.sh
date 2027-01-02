@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds, signs, notarizes and packages Syncloom for macOS, then adds the Sparkle appcast entry.
+# Builds, signs, notarizes and packages Syncloom for macOS and its command-line client, then adds the Sparkle appcast entry.
 # Needs: xcodegen, the Developer ID certificate, the notarytool keychain profile "syncloom" and the Sparkle
 # EdDSA key (keychain account "syncloom", created with `generate_keys --account syncloom`).
 # Usage: scripts/release.sh   (version comes from project.yml)
-# It publishes nothing. Upload the .dmg to the GitHub release and commit the appcast in ../syncloom-homepage yourself.
+# It publishes nothing. Upload the .dmg and the CLI archive to the GitHub release and commit the appcast in ../syncloom-homepage yourself.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -61,6 +61,9 @@ mkdir -p "$OUT/appcast"; cp "$OUT/$DMG" "$OUT/appcast/"
   --link https://syncloom.de/ -o "$OUT/appcast/appcast.xml" "$OUT/appcast"
 cp "$OUT/appcast/appcast.xml" "$APPCAST"
 
+# command-line client (separate download, see build-cli.sh)
+scripts/build-cli.sh
+
 echo
 echo "Done: $OUT/$DMG and $APPCAST"
-echo "Next: create the GitHub release v$VERSION with the .dmg and .sha256, then deploy the homepage so https://syncloom.de/appcast.xml is live."
+echo "Next: create the GitHub release v$VERSION with the .dmg, build/cli/*.tar.gz and their .sha256 files, then deploy the homepage so https://syncloom.de/appcast.xml is live."

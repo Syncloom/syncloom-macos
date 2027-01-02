@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/). Syncloom is a public preview until 1.0.
 
+## [Unreleased]
+
+- The command-line client `syncloom` is available as a signed and notarized download for Apple silicon (added to the 0.6.2 release).
+
 ## [0.6.2] - 2027-01-01
 
 ### Changed

@@ -10,6 +10,10 @@ brew install xcodegen && xcodegen && open Syncloom.xcodeproj
 ```
 Needs `../syncloom-apple`. Signing and the File Provider entitlement need your own Apple developer team.
 
+## Command-line client
+
+`scripts/build-cli.sh` builds, signs and notarizes `syncloom` for Apple silicon from `../syncloom-linux` and `../syncloom-core`. `scripts/release.sh` runs it; attach the archive to every Mac release, the website links to it.
+
 ## Working with the other repositories
 
 The Syncloom repositories reference each other by relative path. Clone the ones you need **side by side in one folder**, for example `syncloom-core`, `syncloom-server` and `syncloom-web` next to each other.
