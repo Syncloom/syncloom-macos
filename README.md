@@ -12,7 +12,7 @@ Needs `../syncloom-apple`. Signing and the File Provider entitlement need your o
 
 ## Command-line client
 
-`scripts/build-cli.sh` builds, signs and notarizes `syncloom` for Apple silicon from `../syncloom-linux` and `../syncloom-core`. `scripts/release.sh` runs it; attach the archive to every Mac release, the website links to it.
+`scripts/build-cli.sh` builds, signs and notarizes `syncloom` for Apple silicon from `../syncloom-linux` and `../syncloom-core`. `scripts/release.sh` runs it; attach the archive to every Mac release, the website links to it. After the release is published, `scripts/publish-formula.sh` updates the Homebrew formula in `../homebrew-tap`.
 
 ## Working with the other repositories
 

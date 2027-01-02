@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-- The command-line client `syncloom` is available as a signed and notarized download for Apple silicon (added to the 0.6.2 release).
+- The command-line client `syncloom` is available as a signed and notarized download for Apple silicon (added to the 0.6.2 release), and through Homebrew: `brew install syncloom/tap/syncloom`.
 
 ## [0.6.2] - 2027-01-01
 
