@@ -57,7 +57,7 @@ struct MenuBarContent: View {
             if NSApp.windows.first(where: { $0.canBecomeMain }) == nil { openWindow(id: "Syncloom") }
             NSApp.windows.first(where: { $0.canBecomeMain })?.makeKeyAndOrderFront(nil)
         }
-        Button("Show in Finder") { FileProviderRegistration.signalChanged(); NSWorkspace.shared.open(URL(string: "file:///")!) }
+        Button("Show in Finder") { FileProviderRegistration.showInFinder() }
         Button("Check for Updates…") { updater.checkForUpdates() }.disabled(!updater.canCheck)
         Divider()
         Text("Version \(installedVersion)")

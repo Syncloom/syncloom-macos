@@ -2,8 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/). Syncloom is a public preview until 1.0.
 
-## [Unreleased]
+## [0.8.0] - 2027-01-02
 
+### Added
+- A Show in Finder button in the app window.
+
+### Fixed
+- Show in Finder (menu bar) opens the Syncloom folder instead of the top of the disk.
+- Finder keeps updating after sleep or a network change: a silent connection to the server is reopened (core 0.8.0).
+
+- The command-line client now lives in `syncloom-cli`, with its own releases.
 - The command-line client `syncloom` is available as a signed and notarized download for Apple silicon (added to the 0.6.2 release), and through Homebrew: `brew install syncloom/tap/syncloom`.
 
 ## [0.6.2] - 2027-01-01
